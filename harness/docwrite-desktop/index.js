@@ -2001,21 +2001,19 @@ ${detail}
           activation = await service.startActivation({
             provider: 'spawn',
             label: 'docwrite-block-review',
-            request: {
-              parent: exec.agent,
-              cwd: root,
-              prompt: [{ type: 'text', text: prompt }],
-              maxDepth: 0,
-              outputSchema: {
-                type: 'object',
-                properties: {
-                  canContinue: { type: 'boolean' },
-                  reason: { type: 'string' },
-                  alternatives: { type: 'array', items: { type: 'string' } },
-                },
-                required: ['canContinue', 'reason'],
-                additionalProperties: false,
+            parent: exec.agent,
+            cwd: root,
+            prompt: [{ type: 'text', text: prompt }],
+            maxDepth: 0,
+            outputSchema: {
+              type: 'object',
+              properties: {
+                canContinue: { type: 'boolean' },
+                reason: { type: 'string' },
+                alternatives: { type: 'array', items: { type: 'string' } },
               },
+              required: ['canContinue', 'reason'],
+              additionalProperties: false,
             },
             signal: exec.signal,
             delivery: 'caller',
@@ -2079,7 +2077,7 @@ ${detail}
           }
         }
 
-        const reviewer = `子代理 ${activation.childId ?? '?'} 核查：${reviewerReason || '确认无法继续'}`
+        const reviewer = `子代理 ${activation.name ?? activation.childId ?? '?'} 核查：${reviewerReason || '确认无法继续'}`
         const cli = await callCli([
           'block',
           '--reason',
@@ -2127,6 +2125,7 @@ ${detail}
           mode,
           modeName: info.label,
           childId: activation.childId ?? null,
+          childName: activation.name ?? null,
           reviewerReason,
           acknowledged,
           blockedReason: reason,

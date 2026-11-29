@@ -4,7 +4,7 @@
 
 ## 结论
 
-**通过。** 143 项测试全绿；12 阶段端到端测试跑通并产出 `verify-report.md`（PASS）与 `deliver/`；三个存量项目已迁移并留下对比报告；DSH 工作模式已安装，skill 库已被 DSH 目录识别；ppt-master 包装在真实 12 页项目上跑通；PDF 导出完成可选后端接入与失败路径验证；TUI 与 Desktop 均通过声明式 `preset-docwrite` 注册「文档工坊」，Desktop 另带 16 个封装工具、S8 硬门禁、只读 GUI 面板、项目归档/恢复、首次使用声明弹窗、发现更新时的右下角弹窗（立即更新/跳过此版本）、仅文档工坊会话显示的 5 级文档修改模式（3 含 2，4/5 高风险确认）、U 专用确认工具、模式 5 强制问询默认项、子代理核查后 block 等待接管、`docwrite_visual_check` 人工验收工具与用户确认后追加评审轮次的机制；所有自动审批返回模式等级、名称与 notice；工具只在「文档工坊」预设内注册，标准/极简模式不再受侵入；工具按当前会话工作区运行，GUI 面板汇总所有活会话工作区，CLI 与 skill 库打包在插件内；降重规则明确“词表只作线索”，并加入鱼八股、搭配错位与 AI 伪口语/伪对话腔屏蔽词表；许可证为 LGPL-3.0-only。
+**通过。** 143 项测试全绿；12 阶段端到端测试跑通并产出 `verify-report.md`（PASS）与 `deliver/`；三个存量项目已迁移并留下对比报告；DSH 工作模式已安装，skill 库已被 DSH 目录识别；已适配 DSH 0.2.2-rc.5（list_agents 并入 tool-subagent-control、subagent 新配置、block 扁平 startActivation）；ppt-master 包装在真实 12 页项目上跑通；PDF 导出完成可选后端接入与失败路径验证；TUI 与 Desktop 均通过声明式 `preset-docwrite` 注册「文档工坊」，Desktop 另带 16 个封装工具、S8 硬门禁、只读 GUI 面板、项目归档/恢复、首次使用声明弹窗、发现更新时的右下角弹窗（立即更新/跳过此版本）、仅文档工坊会话显示的 5 级文档修改模式（3 含 2，4/5 高风险确认）、U 专用确认工具、模式 5 强制问询默认项、子代理核查后 block 等待接管、`docwrite_visual_check` 人工验收工具与用户确认后追加评审轮次的机制；所有自动审批返回模式等级、名称与 notice；工具只在「文档工坊」预设内注册，标准/极简模式不再受侵入；工具按当前会话工作区运行，GUI 面板汇总所有活会话工作区，CLI 与 skill 库打包在插件内；降重规则明确“词表只作线索”，并加入鱼八股、搭配错位与 AI 伪口语/伪对话腔屏蔽词表；许可证为 LGPL-3.0-only。
 
 ## 里程碑证据
 
@@ -25,7 +25,8 @@
 | 追加 TUI 注册 | `test/mode.test.mjs`；`dsh --profile dsh-tui --dump-config` 含 `preset-docwrite`；内联 preset 与包解析通过 |
 | 追加 Desktop | `test/desktop-plugin.test.mjs`、`test/desktop-plugin-runtime.test.mjs`；`/docwrite/presets` 返回 `docwrite resolved=true, broken=null`；`sidebar.panellist` 与 `main` 槽位 active；S8 前 docx 写入实测拒绝；`docwrite_visual_check` 验收结论实测；工具按会话工作区运行，工作区无 CLI 时用插件包内 `cli/`；无 `root` 的 `/docwrite/state` 聚合所有活会话工作区并标注 workspace，显式 `root` 只看一个；空工作区 `docwrite_init` 会把 `skills/` 复制到 `.dsh/skills` |
 | 追加 归档 | `test/archive.test.mjs`、`test/desktop-plugin-runtime.test.mjs`；归档只写 `.run/panel.json`；`archive`/`unarchive` 可逆；`/docwrite/state` 带 `archived` 字段；`/docwrite/archive` 只接受 POST |
-| 追加 声明/许可 | `test/desktop-plugin.test.mjs` 断言 client 含首次声明弹窗、preset 明确不因声明拒答；`LICENSE`（LGPL-3.0）、`COPYING`（GPL-3.0）、`NOTICE`、`DISCLAIMER.md`；版本 `1.4.0` |
+| 追加 声明/许可 | `test/desktop-plugin.test.mjs` 断言 client 含首次声明弹窗、preset 明确不因声明拒答；`LICENSE`（LGPL-3.0）、`COPYING`（GPL-3.0）、`NOTICE`、`DISCLAIMER.md`；版本 `1.4.1` |
+| 兼容 DSH 0.2.2-rc.5 | `test/desktop-plugin-runtime.test.mjs` 验证 block 使用扁平 `startActivation`；实际 `/docwrite/presets` 返回 `resolved=true, broken=null`；预设移除已删除的 `list-agents` 子行 |
 | 追加 检查更新 | `test/update.test.mjs`、`test/desktop-plugin-runtime.test.mjs`；版本比较、GitHub Release 解析、`updateAvailable`、403 错误、`/docwrite/update` 路由均有断言；右下角弹窗与 `/docwrite/update/apply` 由 client 断言覆盖 |
 | 修复 工具作用域 | `test/desktop-plugin-runtime.test.mjs`；面板入口 0 工具 + 6 路由，预设入口 16 工具 + 1 门禁 + 0 路由；标准会话 `Tool.listTools` 不再出现 `docwrite_*` |
 | 追加 文档修改模式 | `test/desktop-plugin-runtime.test.mjs`；`/docwrite/mode` 保存 1–5、非 docwrite 403、模式 4 自动验收、模式 5 U 自动通过、强制暂停模式 5 选默认项；client 断言 5 级、4/5 警告、`conversation.input.left` 槽与 `agentPreset` 门控 |

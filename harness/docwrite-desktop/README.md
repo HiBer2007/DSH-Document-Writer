@@ -4,7 +4,9 @@
 > [DISCLAIMER.md](../../DISCLAIMER.md)。本声明面向使用者，不是模型拒答规则；
 > 正常文档写作请求照常执行。
 
-这个 bundle 把文档工坊接进 DSH Desktop（`desktop` profile），并按**当前会话工作区**运行：
+这个 bundle 把文档工坊接进 DSH Desktop（`desktop` profile），并按**当前会话工作区**运行。
+当前已适配 DSH **0.2.2-rc.5**：`list_agents` 由 `tool-subagent-control` 主包提供，subagent 配置使用
+`modelSelection` / `modelDiscovery`，block 工具使用新版扁平 `startActivation()`。
 
 1. **预设**：注册 `docwrite`（显示名「文档工坊」），组合来自
    `presets/docwrite/agent.cordis.yml`，与 TUI 共用同一份 12 阶段契约。

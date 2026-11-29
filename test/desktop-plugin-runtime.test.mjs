@@ -646,10 +646,13 @@ test('desktop 插件：docwrite_block 需子代理确认后才 block', async () 
   process.env.DOCWRITE_MODE_FILE = modeFile
   try {
     const { ctx, tools, questions } = makeCtx({ sessionCwd: root, realSubprocess: true })
+    let startedSpec = null
     ctx.subagents = {
-      async startActivation() {
+      async startActivation(spec) {
+        startedSpec = spec
         return {
           childId: 'block-review-child',
+          name: 'block-review',
           result: Promise.resolve({
             output: [
               {
@@ -686,6 +689,10 @@ test('desktop 插件：docwrite_block 需子代理确认后才 block', async () 
     assert.equal(result.stop, true)
     assert.equal(result.confirmed, true)
     assert.match(result.reviewerReason, /无法继续/)
+    assert.equal(startedSpec.provider, 'spawn')
+    assert.equal(startedSpec.parent.id, 'block-session')
+    assert.ok(Array.isArray(startedSpec.prompt))
+    assert.equal(startedSpec.request, undefined)
     assert.ok(questions.length >= 1)
     const state = JSON.parse(readFileSync(join(root, 'projects', '测试', '.run', 'state.json'), 'utf8'))
     assert.equal(state.blocked.reason, '所有来源都缺失')

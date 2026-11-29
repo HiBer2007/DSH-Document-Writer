@@ -37,6 +37,12 @@
 - **修复：docwrite 工具不再全局注入** ✅
   - `index.js` 只保留面板路由（`mode: panel`）；工具/门禁移到 `preset.js`（`mode: tools`），作为「文档工坊」预设的子插件
   - 标准/极简等其他模式不再出现 `docwrite_*` 工具，也不会把工具描述带进提示词；面板路由仍全局可用
+- **兼容修复：DSH 0.2.2-rc.5** ✅
+  - 移除 `@deepseek-ai/dsh-tool-subagent-control/list-agents` 子行；新版 `list_agents` 由 `tool-subagent-control` 主包提供
+  - `tool-subagent` 配置改为 `modelSelection` / `modelDiscovery`，移除已删除的 `backgroundMode`；`tool-subagent-control` 设 `interrupt: false`
+  - `tool-fs` 设 `applyPatch: false`；补 `time-context` 行
+  - `docwrite_block` 适配新版 `subagents.startActivation()` 扁平参数与 `activation.name`
+  - 修正后 `/docwrite/presets`：`docwrite` 为 `resolved: true, broken: null`
 - **追加：文档修改模式（仅 Desktop / 仅文档工坊）** ✅
   - 输入框工具行「工作区内修改」右侧注册「文档修改」按钮；`conversation.input.left` 槽，按 `agentPreset === 'docwrite'` 显示
   - 5 级：完全人工 → 自动轮次 → 自动降重审阅 → 仅通知模型要求的审阅 → 全自动；3 含 2，4/5 弹高风险确认
