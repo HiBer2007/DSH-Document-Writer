@@ -539,11 +539,16 @@ export function apply(ctx, config) {
       const query = ctx.get('sessionQuery')
       if (query && typeof query.observeSession === 'function') {
         const observation = await query.observeSession(sessionId)
-        const preset =
-          observation?.projections?.values?.agentPreset ??
-          observation?.header?.agentPreset ??
-          null
-        if (typeof preset === 'string' && preset.length > 0) return preset
+        try {
+          const preset =
+            observation?.projections?.values?.agentPreset ??
+            observation?.header?.agentPreset ??
+            null
+          if (typeof preset === 'string' && preset.length > 0) return preset
+        } finally {
+          // DSH 0.3 的 SessionObservation 是可释放租约（Disposable）；不释放会永久钉住观察缓存。
+          observation?.[Symbol.dispose]?.()
+        }
       }
     } catch {
       // 回退到 sessions。
